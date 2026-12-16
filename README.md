@@ -28,9 +28,30 @@ Le dépôt d'exercices du cours [NestJS Open](https://github.com/bu7ch/nestjs-op
    npm test                # toutes les parties
    ```
 
+   Ou un seul exercice à la fois, par son numéro :
+
+   ```bash
+   npm run exo 5.7
+   ```
+
+   Si l'exercice n'est vérifié par aucun test, la commande te le dit, et donne la liste de ceux qui le sont.
+
 Un test qui échoue te dit **quel exercice** il vérifie (`3.6 · …`) et souvent ce qui manque. Au départ, tout est rouge : c'est normal.
 
 À chaque `push`, GitHub Actions lance les mêmes tests sur ton fork (onglet *Actions*). Le travail `exercices` est facultatif : il peut être rouge tant que tu n'as pas fini.
+
+## Commencer à une autre partie
+
+Chaque partie s'appuie sur la précédente. Si tu es bloqué, ou si tu connais déjà les premières parties, tu peux partir de la solution de la partie d'avant :
+
+```bash
+npm run reprendre 6    # commence la partie 6, avec la solution de la partie 5
+```
+
+- `src/` et `test/` sont **remplacés en entier**. Les autres fichiers de la solution (`Dockerfile`, `compose.yaml`…) sont copiés par-dessus les tiens.
+- La commande refuse de démarrer si tu as du travail non enregistré dans Git (`git commit`) : ton ancien code reste ainsi toujours récupérable.
+- Elle ne touche ni à ton `.env`, ni à ta base, ni à `bonus-nba/`. Elle affiche les variables qui manquent à ton `.env`, et la commande qui crée les tables.
+- Si ta base contient déjà les tables d'un ancien essai, la migration échoue. `docker compose down -v` efface la base **et toutes ses données**, puis `docker compose up -d` en crée une vide.
 
 ## Ce que les tests vérifient (et ne vérifient pas)
 
