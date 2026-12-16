@@ -5,10 +5,18 @@ import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync, symlinkSync } fro
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import pg from 'pg';
+import { dossierSolutions, racine, telecharger } from './solutions.mjs';
 
-const racine = new URL('..', import.meta.url).pathname;
+// Tes solutions de travail (la branche `solutions`, dans solutions/) si elles y sont, sinon celles du dépôt du cours.
+let solutions = dossierSolutions;
+if (!existsSync(solutions)) {
+  solutions = mkdtempSync(join(tmpdir(), 'solutions-'));
+  process.on('exit', () => rmSync(solutions, { recursive: true, force: true }));
+  telecharger(solutions);
+}
+
 const demandee = process.argv[2];
-const parties = readdirSync(join(racine, 'solutions'))
+const parties = readdirSync(solutions)
   .filter((d) => d.startsWith('partie-'))
   .filter((d) => !demandee || d === `partie-${demandee}`)
   .sort((a, b) => Number(a.slice(7)) - Number(b.slice(7)));
@@ -49,8 +57,8 @@ for (const partie of parties) {
     if (existsSync(join(racine, element))) cpSync(join(racine, element), join(copie, element), { recursive: true });
   }
   // src/ (et, s'il y en a, les projets bonus à part comme bonus-nba/).
-  for (const dossier of readdirSync(join(racine, 'solutions', partie))) {
-    cpSync(join(racine, 'solutions', partie, dossier), join(copie, dossier), { recursive: true });
+  for (const dossier of readdirSync(join(solutions, partie))) {
+    cpSync(join(solutions, partie, dossier), join(copie, dossier), { recursive: true });
   }
   symlinkSync(join(racine, 'node_modules'), join(copie, 'node_modules'));
 

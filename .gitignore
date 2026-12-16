@@ -3,3 +3,5 @@ dist
 coverage
 .env
 *.log
+# Les solutions téléchargées (`npm run solution 5`) : elles ont leur propre branche.
+/solutions
