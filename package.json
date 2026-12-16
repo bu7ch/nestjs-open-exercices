@@ -31,6 +31,8 @@
     "test:partie-9": "vitest run exercices/partie-9",
     "test:partie-10": "vitest run exercices/partie-10",
     "test:partie-11": "vitest run exercices/partie-11",
+    "exo": "node scripts/exo.mjs",
+    "reprendre": "node scripts/reprendre.mjs",
     "verifier:solutions": "node scripts/verifier-solutions.mjs"
   },
   "dependencies": {
