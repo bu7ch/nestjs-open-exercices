@@ -58,8 +58,10 @@ jobs:
       # 11 : les tests de la partie en cours (ceux des parties précédentes ne passent plus tous : voir le README).
       - run: npm run test:partie-11
 
-  # Garde-fou du cours : chaque solution du dossier solutions/ doit passer les tests de sa partie.
+  # Garde-fou du cours : chaque solution (branche `solutions`) doit passer les tests de sa partie.
+  # Seulement dans le dépôt du cours : ton fork n'a pas besoin de les vérifier.
   solutions:
+    if: github.repository == 'bu7ch/nestjs-open-exercices'
     runs-on: ubuntu-latest
     services:
       postgres:
