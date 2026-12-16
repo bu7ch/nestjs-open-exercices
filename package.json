@@ -1,7 +1,7 @@
 {
   "name": "nestjs-open-exercices",
   "version": "0.0.1",
-  "description": "Dépôt d'exercices de NestJS Open : tes exercices, leurs tests, et les solutions.",
+  "description": "Dépôt d'exercices de NestJS Open : tes exercices, leurs tests, et de quoi récupérer les solutions.",
   "author": "",
   "private": true,
   "license": "UNLICENSED",
@@ -33,6 +33,7 @@
     "test:partie-11": "vitest run exercices/partie-11",
     "exo": "node scripts/exo.mjs",
     "reprendre": "node scripts/reprendre.mjs",
+    "solution": "node scripts/solution.mjs",
     "verifier:solutions": "node scripts/verifier-solutions.mjs"
   },
   "dependencies": {

@@ -50,7 +50,7 @@ npm run reprendre 6    # commence la partie 6, avec la solution de la partie 5
 
 - `src/` et `test/` sont **remplacés en entier**. Les autres fichiers de la solution (`Dockerfile`, `compose.yaml`…) sont copiés par-dessus les tiens.
 - La commande refuse de démarrer si tu as du travail non enregistré dans Git (`git commit`) : ton ancien code reste ainsi toujours récupérable.
-- Elle ne touche ni à ton `.env`, ni à ta base, ni à `bonus-nba/`. Elle affiche les variables qui manquent à ton `.env`, et la commande qui crée les tables.
+- Elle télécharge la solution : il te faut Internet. Elle ne touche ni à ton `.env`, ni à ta base, ni à `bonus-nba/`. Elle affiche les variables qui manquent à ton `.env`, et la commande qui crée les tables.
 - Si ta base contient déjà les tables d'un ancien essai, la migration échoue. `docker compose down -v` efface la base **et toutes ses données**, puis `docker compose up -d` en crée une vide.
 
 ## Ce que les tests vérifient (et ne vérifient pas)
@@ -86,7 +86,13 @@ De même, après la partie 6 (section d), quatre tests de la partie 5 ne passent
 
 ## Les solutions
 
-Le dossier `solutions/partie-N/src` contient une solution de la partie N. Elle sert à deux choses : prouver que les exercices sont faisables (GitHub Actions vérifie que chaque solution passe ses tests), et te dépanner **après** avoir essayé. Chaque solution est une copie complète de `src/` : la solution de la partie 4 reprend celle de la partie 3. À partir de la partie 6, elle contient aussi ce que tu écris hors de `src/` : `test/`, `.env.test`, `vitest.config.unit.ts` et `vitest.config.e2e.ts` ; en partie 10, `Dockerfile`, `.dockerignore`, `compose.yaml`, `compose.prod.yaml` et `.github/workflows/ci.yml`. Depuis la partie 8, les variables de test de la solution sont dans `vitest.config.e2e.ts` (et non dans un `.env.test`).
+Les solutions ne sont pas dans cette branche, pour que tu ne tombes pas dessus par hasard : elles sont dans la branche `solutions` du dépôt du cours. Pour lire celle d'une partie, **après** avoir essayé :
+
+```bash
+npm run solution 5     # la copie dans solutions/partie-5/, sans toucher à ton code
+```
+
+Le dossier `solutions/` est ignoré par Git : tu peux le supprimer quand tu veux. `solutions/partie-N/src` contient la solution de la partie N. Elle sert à deux choses : prouver que les exercices sont faisables (GitHub Actions vérifie que chaque solution passe ses tests), et te dépanner **après** avoir essayé. Chaque solution est une copie complète de `src/` : la solution de la partie 4 reprend celle de la partie 3. À partir de la partie 6, elle contient aussi ce que tu écris hors de `src/` : `test/`, `.env.test`, `vitest.config.unit.ts` et `vitest.config.e2e.ts` ; en partie 10, `Dockerfile`, `.dockerignore`, `compose.yaml`, `compose.prod.yaml` et `.github/workflows/ci.yml`. Depuis la partie 8, les variables de test de la solution sont dans `vitest.config.e2e.ts` (et non dans un `.env.test`).
 
 ```bash
 npm run verifier:solutions      # toutes les solutions

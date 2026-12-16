@@ -1,23 +1,14 @@
 // Prépare ton projet pour commencer une partie : remplace ton code par la solution de la partie d'avant.
 // Usage : npm run reprendre 6
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const racine = fileURLToPath(new URL('..', import.meta.url));
-
-function arreter(...lignes) {
-  console.error(lignes.join('\n'));
-  process.exit(1);
-}
+import { arreter, dossierSolutions, parties, racine, telecharger } from './solutions.mjs';
 
 // 1. Quelle partie ?
-const solutions = readdirSync(join(racine, 'solutions'))
-  .filter((d) => /^partie-\d+$/.test(d))
-  .map((d) => Number(d.slice(7)));
-const premiere = Math.min(...solutions) + 1;
-const derniere = Math.max(...solutions);
+const premiere = parties[0] + 1;
+const derniere = parties.at(-1);
 const demandee = process.argv[2] ?? '';
 const partie = /^\d+$/.test(demandee) ? Number(demandee) : NaN;
 if (!(partie >= premiere && partie <= derniere)) {
@@ -26,9 +17,17 @@ if (!(partie >= premiere && partie <= derniere)) {
     `La partie ${premiere - 1} se commence avec le projet de départ : il n'y a rien à reprendre.`,
   );
 }
-const solution = join(racine, 'solutions', `partie-${partie - 1}`);
 
-// 2. Ne rien écraser qui ne soit pas dans Git. Le projet bonus (bonus-nba/) n'est jamais touché.
+// 2. La solution de la partie d'avant : celle de solutions/ si elle y est déjà, sinon téléchargée.
+const temporaire = mkdtempSync(join(tmpdir(), 'reprendre-'));
+process.on('exit', () => rmSync(temporaire, { recursive: true, force: true }));
+let solution = join(dossierSolutions, `partie-${partie - 1}`);
+if (!existsSync(solution)) {
+  solution = temporaire;
+  telecharger(solution, partie - 1);
+}
+
+// 3. Ne rien écraser qui ne soit pas dans Git. Le projet bonus (bonus-nba/) n'est jamais touché.
 const elements = readdirSync(solution).filter((e) => e !== 'bonus-nba' && e !== '.DS_Store');
 const aRemplacer = ['src', 'test']; // remplacés en entier ; le reste est copié fichier par fichier
 const git = (...args) => spawnSync('git', args, { cwd: racine, encoding: 'utf8' });
@@ -50,14 +49,14 @@ if (nonCommites.length > 0) {
 }
 const commit = git('rev-parse', '--short', 'HEAD').stdout.trim();
 
-// 3. Copier la solution.
+// 4. Copier la solution.
 for (const dossier of aRemplacer) rmSync(join(racine, dossier), { recursive: true, force: true });
 for (const element of elements) cpSync(join(solution, element), join(racine, element), { recursive: true });
 
 console.log(`Ton projet contient maintenant la solution de la partie ${partie - 1} : tu peux commencer la partie ${partie}.`);
 console.log(`Ton ancien code reste dans Git, dans le commit ${commit}.`);
 
-// 4. Ce que la solution attend de ton .env (jamais modifié ici ; on n'en lit que les noms).
+// 5. Ce que la solution attend de ton .env (jamais modifié ici ; on n'en lit que les noms).
 const variables = [
   { depuis: 4, nom: 'NOMBRE_MAX_PRODUITS', exemple: '1000' },
   { depuis: 5, nom: 'DB_HOST', exemple: 'localhost' },
