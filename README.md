@@ -5,7 +5,7 @@ Une solution par partie du cours, dans `partie-N/`. Essaie d'abord les exercices
 Depuis ton projet (branche `main`), tu n'as pas besoin de changer de branche :
 
 ```bash
-npm run solution 5     # copie la solution de la partie 5 dans solutions/partie-5/
+npm run solution 5     # copie la solution de la partie 5 dans solutions/partie-5/ (de 1 à 11)
 npm run reprendre 6    # commence la partie 6 avec la solution de la partie 5
 ```
 

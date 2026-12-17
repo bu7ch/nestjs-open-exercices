@@ -1,0 +1,13 @@
+{
+  "name": "projet",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "serveur.js",
+  "scripts": {
+    "start": "node serveur.js",
+    "dev": "node --watch serveur.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
