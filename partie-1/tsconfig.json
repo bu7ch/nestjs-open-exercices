@@ -1,0 +1,9 @@
+{
+  // Dans ce dossier, lance `npx tsc` (sans nom de fichier) : il compile tous tes fichiers .ts. Puis `node joueur.js`.
+  // Ce sont les réglages par défaut de TypeScript, sauf `experimentalDecorators` : les tests lancent ton code
+  // avec un outil (Vitest) qui ne sait pas encore traduire les décorateurs standards. Pour les décorateurs
+  // du cours, cela ne change rien.
+  "compilerOptions": {
+    "experimentalDecorators": true
+  }
+}

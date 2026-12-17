@@ -16,4 +16,6 @@ if (existsSync(destination)) {
   telecharger(destination, partie);
   console.log(`La solution de la partie ${partie} est dans solutions/partie-${partie}/. Ton code n'a pas changé.`);
 }
-console.log(`Pour la comparer à ton code : git diff --no-index src solutions/partie-${partie}/src`);
+// Parties 1 et 2 : ton code est dans partie-1/ ou partie-2/ ; ensuite, dans src/.
+const dossier = partie <= 2 ? `partie-${partie}` : 'src';
+console.log(`Pour la comparer à ton code : git diff --no-index ${dossier} solutions/partie-${partie}/${dossier}`);
