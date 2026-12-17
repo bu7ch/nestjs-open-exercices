@@ -4,8 +4,7 @@ import { boutique, compteConnecte, creerProduit, lancerP9, messageDe, page, type
 // par le test. À faire toi-même : TES tests, l'essai `id DESC, (SELECT 1/0)` dans une branche jetable et
 // le test qui échoue sans le `if` du départage (9.11).
 //
-// `prixMin` et `prixMax` sont « en centimes » dans la consigne, alors que la marketplace range ses prix en
-// euros depuis la partie 5 (`numeric`, 30.00) : les deux lectures sont acceptées (voir le README).
+// `prixMin` et `prixMax` sont dans la même unité que le prix : des euros depuis la partie 5 (`numeric`, 30.00).
 
 type Produit = { id: number; nom: string; prix: string | number; categorie: string };
 
@@ -66,32 +65,30 @@ describe('Partie 9 · Filtrer et trier (exercices 9.10, 9.11)', () => {
     });
 
     it('un filtre combiné : catégorie et fourchette de prix', async () => {
-      const p = await lister('categorie=mobilier&prixMin=1000&prixMax=2000&limite=100');
-      // En centimes (la consigne) : de 10 € à 20 € ; en euros (la colonne prix) : de 1000 € à 2000 €.
-      const lectures = { 'en centimes (10 € à 20 €)': ['b', 'c'], 'en euros (1000 € à 2000 €)': ['d'] };
+      const p = await lister('categorie=mobilier&prixMin=12&prixMax=20&limite=100');
       const trouves = cles(p.donnees);
-      expect(Object.values(lectures), `?categorie=mobilier&prixMin=1000&prixMax=2000 : bornes incluses, produits actifs de la catégorie seulement (reçu : ${trouves.join(', ') || 'rien'} ; attendu ${Object.entries(lectures).map(([l, c]) => `${c.join(', ')} ${l}`).join(', ou ')})`).toContainEqual(trouves);
+      expect(trouves, `?categorie=mobilier&prixMin=12&prixMax=20 : de 12 € à 20 €, bornes incluses, produits actifs de la catégorie seulement (reçu : ${trouves.join(', ') || 'rien'})`).toEqual(['b', 'c']);
       expect(p.meta.total, 'le total suit les filtres').toBe(trouves.length);
     });
 
     it('prixMin seul, prixMax seul', async () => {
-      const min = cles((await lister('prixMin=1500&limite=100')).donnees);
-      expect([['c', 'd', 'e', 'h', 'i'], ['d', 'e', 'h']], `?prixMin=1500 (reçu : ${min.join(', ')})`).toContainEqual(min);
-      const max = cles((await lister('prixMax=1200&limite=100')).donnees);
-      expect([['a', 'b', 'g'], ['a', 'b', 'c', 'g', 'i']], `?prixMax=1200 (reçu : ${max.join(', ')})`).toContainEqual(max);
+      const min = cles((await lister('prixMin=15&limite=100')).donnees);
+      expect(min, `?prixMin=15 : 15 € et plus (reçu : ${min.join(', ')})`).toEqual(['c', 'd', 'e', 'h', 'i']);
+      const max = cles((await lister('prixMax=12.5&limite=100')).donnees);
+      expect(max, `?prixMax=12.5 : 12,50 € et moins, les décimales comptent (reçu : ${max.join(', ')})`).toEqual(['a', 'b', 'g']);
     });
 
     it('prixMin supérieur à prixMax : 400, avec un message explicite', async () => {
-      const r = await get('prixMin=5000&prixMax=1000');
+      const r = await get('prixMin=50&prixMax=10');
       expect(r.status, 'une fourchette impossible est refusée, pas renvoyée vide').toBe(400);
       const message = messageDe(r.body);
       expect(message, `le message nomme les deux paramètres (« prixMin ne peut pas dépasser prixMax ») ; reçu : ${message}`).toMatch(/prixMin/);
       expect(message).toMatch(/prixMax/);
     });
 
-    it.each(['prixMin=-1', 'prixMax=2.5', 'prixMin=abc'])('refuse ?%s avec 400 (des entiers positifs)', async (qs) => {
+    it.each(['prixMin=-1', 'prixMax=-0.5', 'prixMin=abc'])('refuse ?%s avec 400 (des nombres positifs)', async (qs) => {
       const r = await get(qs);
-      expect(r.status, `?${qs} : \`@Type(() => Number)\`, \`@IsInt()\` et \`@Min(0)\` (réponse : ${JSON.stringify(r.body).slice(0, 300)})`).toBe(400);
+      expect(r.status, `?${qs} : \`@Type(() => Number)\`, \`@IsNumber()\` et \`@Min(0)\` (réponse : ${JSON.stringify(r.body).slice(0, 300)})`).toBe(400);
     });
   });
 
