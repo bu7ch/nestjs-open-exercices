@@ -5,7 +5,9 @@ on: [push, pull_request]
 jobs:
   # Ton travail : les tests des exercices sur ton code (dans src/).
   # Il est normal qu'ils échouent tant que tu n'as pas fini les exercices.
+  # Seulement sur ton fork : dans le dépôt du cours, le projet de départ est vide et ils échoueraient toujours.
   exercices:
+    if: github.repository != 'bu7ch/nestjs-open-exercices'
     runs-on: ubuntu-latest
     continue-on-error: true
     # À partir de la partie 5, les tests ont besoin de PostgreSQL : la base de test marketplace_test.
