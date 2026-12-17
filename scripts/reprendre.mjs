@@ -7,7 +7,8 @@ import { join } from 'node:path';
 import { arreter, dossierSolutions, parties, racine, telecharger } from './solutions.mjs';
 
 // 1. Quelle partie ?
-const premiere = parties[0] + 1;
+// Les parties 1 et 2 se font à part (partie-1/, partie-2/) : la partie 3 part du projet de départ.
+const premiere = 4;
 const derniere = parties.at(-1);
 const demandee = process.argv[2] ?? '';
 const partie = /^\d+$/.test(demandee) ? Number(demandee) : NaN;

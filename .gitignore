@@ -5,3 +5,5 @@ coverage
 *.log
 # Les solutions téléchargées (`npm run solution 5`) : elles ont leur propre branche.
 /solutions
+# Ce que produit `npx tsc` en partie 1 : seuls tes fichiers .ts et .mjs comptent.
+/partie-1/*.js

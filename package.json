@@ -22,6 +22,8 @@
     "test:unit:watch": "vitest --config ./vitest.config.unit.ts",
     "test:cov": "vitest run --config ./vitest.config.unit.ts --coverage",
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
+    "test:partie-1": "vitest run exercices/partie-1/",
+    "test:partie-2": "vitest run exercices/partie-2/",
     "test:partie-3": "vitest run exercices/partie-3",
     "test:partie-4": "vitest run exercices/partie-4",
     "test:partie-5": "vitest run exercices/partie-5",

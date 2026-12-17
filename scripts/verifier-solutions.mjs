@@ -63,7 +63,7 @@ for (const partie of parties) {
   symlinkSync(join(racine, 'node_modules'), join(copie, 'node_modules'));
 
   console.log(`\n=== ${partie} ===`);
-  const resultat = spawnSync('npx', ['vitest', 'run', `exercices/${partie}`], { cwd: copie, stdio: 'inherit' });
+  const resultat = spawnSync('npx', ['vitest', 'run', `exercices/${partie}/`], { cwd: copie, stdio: 'inherit' });
   if (resultat.status !== 0) echecs++;
   rmSync(copie, { recursive: true, force: true });
 }
