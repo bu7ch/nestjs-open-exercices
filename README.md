@@ -1,5 +1,7 @@
 # NestJS Open · exercices
 
+**Français** · [English](README.en.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [한국어](README.ko.md) · [简体中文](README.zh.md)
+
 Le dépôt d'exercices du cours [NestJS Open](https://github.com/bu7ch/nestjs-open). Tu y écris tes exercices, des petits fichiers des parties 1 et 2 à ta **marketplace** à partir de la partie 3 ; des tests disent si chaque exercice est réussi.
 
 ## Démarrer
