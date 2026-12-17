@@ -1,5 +1,5 @@
 // Exercice 1.8
-type Role = 'villageois' | 'loup-garou' | 'voyante' | 'sorcière';
+type Role = 'loup-garou' | 'villageois' | 'voyante' | null;
 
 interface Joueur {
 	pseudo: string;
