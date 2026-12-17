@@ -1,6 +1,6 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsIn, IsInt, IsOptional, IsString, MaxLength, Min } from 'class-validator';
+import { IsIn, IsNumber, IsOptional, IsString, MaxLength, Min } from 'class-validator';
 import { PaginationDto } from '../../commun/pagination.dto.js';
 import { CATEGORIES } from './creer-produit.dto.js';
 
@@ -21,17 +21,17 @@ export class ListerProduitsDto extends PaginationDto {
   @IsIn(CATEGORIES)
   categorie?: string;
 
-  @ApiPropertyOptional({ description: 'Prix minimal, en centimes', minimum: 0, example: 1000 })
+  @ApiPropertyOptional({ description: 'Prix minimal, en euros (comme le prix)', minimum: 0, example: 10 })
   @IsOptional()
   @Type(() => Number)
-  @IsInt()
+  @IsNumber()
   @Min(0)
   prixMin?: number;
 
-  @ApiPropertyOptional({ description: 'Prix maximal, en centimes', minimum: 0, example: 5000 })
+  @ApiPropertyOptional({ description: 'Prix maximal, en euros (comme le prix)', minimum: 0, example: 50 })
   @IsOptional()
   @Type(() => Number)
-  @IsInt()
+  @IsNumber()
   @Min(0)
   prixMax?: number;
 

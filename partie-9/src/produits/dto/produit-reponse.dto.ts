@@ -9,7 +9,7 @@ export class ProduitReponseDto {
   nom: string;
 
   // La marketplace stocke le prix en euros, dans une colonne `numeric` (partie 5) : PostgreSQL le renvoie
-  // sous forme de texte, pour ne rien perdre en précision. (La consigne du 9.2 parle de centimes : voir le README.)
+  // sous forme de texte, pour ne rien perdre en précision.
   @ApiProperty({ description: 'Prix unitaire en euros, deux décimales (texte, pour ne rien perdre en précision)', type: String, example: '30.00' })
   prix: string;
 

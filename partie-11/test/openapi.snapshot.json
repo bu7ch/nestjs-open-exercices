@@ -598,10 +598,10 @@
             "name": "prixMin",
             "required": false,
             "in": "query",
-            "description": "Prix minimal, en centimes",
+            "description": "Prix minimal, en euros (comme le prix)",
             "schema": {
               "minimum": 0,
-              "example": 1000,
+              "example": 10,
               "type": "number"
             }
           },
@@ -609,10 +609,10 @@
             "name": "prixMax",
             "required": false,
             "in": "query",
-            "description": "Prix maximal, en centimes",
+            "description": "Prix maximal, en euros (comme le prix)",
             "schema": {
               "minimum": 0,
-              "example": 5000,
+              "example": 50,
               "type": "number"
             }
           },

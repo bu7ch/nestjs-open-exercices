@@ -42,9 +42,9 @@ export class ProduitsService {
       .leftJoinAndSelect('vendeur.compte', 'compte')
       .where('p.actif = true');
     if (q.categorie) requete.andWhere('p.categorie = :categorie', { categorie: q.categorie });
-    // Les bornes arrivent en centimes ; la colonne `prix` est en euros (partie 5).
-    if (q.prixMin !== undefined) requete.andWhere('p.prix * 100 >= :prixMin', { prixMin: q.prixMin });
-    if (q.prixMax !== undefined) requete.andWhere('p.prix * 100 <= :prixMax', { prixMax: q.prixMax });
+    // Les bornes sont en euros, comme la colonne `prix` (partie 5).
+    if (q.prixMin !== undefined) requete.andWhere('p.prix >= :prixMin', { prixMin: q.prixMin });
+    if (q.prixMax !== undefined) requete.andWhere('p.prix <= :prixMax', { prixMax: q.prixMax });
     if (q.recherche) requete.andWhere("p.nom ILIKE :motif ESCAPE '\\'", { motif: `%${echapperLike(q.recherche)}%` });
 
     requete.orderBy(COLONNES_DE_TRI[q.tri], q.ordre === 'asc' ? 'ASC' : 'DESC');

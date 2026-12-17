@@ -102,17 +102,17 @@ describe('Catalogue v1 / v2 (e2e)', () => {
   });
 
   describe('filtres et tri (9.10, 9.11)', () => {
-    it('filtre par catégorie et prix (en centimes), et compte le total filtré', async () => {
+    it('filtre par catégorie et prix (en euros), et compte le total filtré', async () => {
       await ajouter('Cahier', 3, 'papeterie');
       await ajouter('Classeur', 12, 'papeterie');
       await ajouter('Agenda', 12, 'papeterie', false);
-      const r = await get('/v2/api/produits?categorie=papeterie&prixMin=1000&prixMax=2000').expect(200);
+      const r = await get('/v2/api/produits?categorie=papeterie&prixMin=10&prixMax=20').expect(200);
       expect(r.body.data.donnees.map((p: { nom: string }) => p.nom)).toEqual(['Classeur']);
       expect(r.body.data.meta.total).toBe(1);
     });
 
     it('refuse prixMin supérieur à prixMax, avec un message explicite', async () => {
-      const r = await get('/v2/api/produits?prixMin=3000&prixMax=1000').expect(400);
+      const r = await get('/v2/api/produits?prixMin=30&prixMax=10').expect(400);
       expect(r.body.message).toBe('prixMin ne peut pas dépasser prixMax');
     });
 
