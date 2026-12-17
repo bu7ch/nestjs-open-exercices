@@ -31,6 +31,8 @@ export default defineConfig({
     globals: true,
     root: './',
     include: ['exercices/**/*.spec.ts'],
+    // Les serveurs de test écoutent sur 127.0.0.1 (voir le fichier) : sinon, de rares requêtes partent ailleurs.
+    setupFiles: ['./exercices/ecoute-locale.ts'],
     fileParallelism: false,
     // Les tests changent de dossier courant (process.chdir) : il faut des processus, pas des threads.
     pool: 'forks',

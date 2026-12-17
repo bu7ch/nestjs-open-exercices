@@ -217,7 +217,7 @@ export default defineConfig({
     root: ${JSON.stringify(dossier)},
     include: [${JSON.stringify(include)}],
     exclude: ['node_modules/**', '.partie6/**'],
-    setupFiles: [${JSON.stringify(join(outils, 'mutations.ts'))}],
+    setupFiles: [${JSON.stringify(join(racine, 'exercices/ecoute-locale.ts'))}, ${JSON.stringify(join(outils, 'mutations.ts'))}],
     pool: 'forks',
     fileParallelism: false,
     testTimeout: 20000,
